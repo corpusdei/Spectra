@@ -1,0 +1,16 @@
+# local test audio (copyrighted tracks stay out of the repo)
+*.mp3
+*.wav
+*.flac
+*.ogg
+*.m4a
+
+# local tool / editor state
+.claude/
+.vscode/
+__pycache__/
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
