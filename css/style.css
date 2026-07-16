@@ -38,9 +38,11 @@ html, body {
 #start-overlay {
   position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;
-  background: radial-gradient(ellipse at 50% 40%, rgba(108, 92, 231, 0.14), transparent 60%),
-              radial-gradient(ellipse at 80% 80%, rgba(0, 210, 255, 0.08), transparent 50%),
-              var(--bg);
+  /* Dark grey acoustic-foam panel: conic gradient = 4 pyramid facets per cell, vignette on top */
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.55) 100%),
+    conic-gradient(from 45deg, #29292d 0 25%, #1d1d20 0 50%, #131315 0 75%, #222226 0);
+  background-size: 100% 100%, 56px 56px;
   z-index: 50;
   transition: opacity 0.5s ease;
 }
@@ -49,13 +51,29 @@ html, body {
 .start-card { text-align: center; max-width: 460px; padding: 24px; width: 100%; }
 
 .logo {
-  font-size: 52px; font-weight: 800; letter-spacing: 8px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-family: "Arial Black", "Segoe UI", system-ui, sans-serif;
+  font-size: 84px; font-weight: 900; letter-spacing: 12px;
+  text-transform: uppercase;
+  color: #f4f4f6;
+  /* retro emboss: dark drop below, faint sheen above */
+  text-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.55),
+    0 6px 14px rgba(0, 0, 0, 0.5),
+    0 -1px 0 rgba(255, 255, 255, 0.18);
+  /* logo is wider than .start-card: size to content and center over the card,
+     padding-left balances the trailing letter-spacing */
+  width: max-content;
+  margin-left: 50%;
+  transform: translateX(-45%);
+  padding-left: 12px;
 }
-.logo span { -webkit-text-fill-color: var(--accent-2); }
-.tagline { color: var(--text-dim); margin: 6px 0 34px; letter-spacing: 3px; text-transform: uppercase; font-size: 12px; }
+.logo span { color: #ffa736; }
+.tagline {
+  color: #a9adb8; margin: 10px 0 34px; letter-spacing: 6px;
+  text-transform: uppercase; font-size: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: inline-block; padding-top: 10px;
+}
 
 .start-buttons { display: flex; flex-direction: column; gap: 12px; }
 
@@ -75,7 +93,7 @@ html, body {
 }
 .btn:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
 .btn:active { transform: translateY(0); }
-.btn-primary { background: linear-gradient(135deg, rgba(108, 92, 231, 0.35), rgba(0, 210, 255, 0.18)); border-color: rgba(108, 92, 231, 0.55); }
+.btn-primary { background: linear-gradient(135deg, rgba(231, 171, 48, 0.49), rgba(129, 66, 177, 0.18)); border-color: rgba(231, 171, 92, 0.63); }
 .btn-icon { grid-area: icon; font-size: 24px; }
 .btn-label { grid-area: label; font-weight: 600; }
 .btn-hint { grid-area: hint; font-size: 11.5px; color: var(--text-dim); }
@@ -382,6 +400,6 @@ input[type="color"] {
 /* responsive */
 @media (max-width: 760px) {
   :root { --panel-w: min(300px, 88vw); }
-  .logo { font-size: 38px; letter-spacing: 5px; }
+  .logo { font-size: 52px; letter-spacing: 7px; padding-left: 7px; }
   #hud { flex-wrap: wrap; max-width: calc(100vw - 80px); }
 }
